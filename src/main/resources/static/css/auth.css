@@ -1,0 +1,35 @@
+/* Login and sign-up pages. BACKGROUND IMAGE: replace static/images/auth-bg.jpg (keep the same file name). */
+:root{--auth-bg:url('/images/auth-bg.png')}
+
+*{box-sizing:border-box}
+body.auth-page{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;
+  background:linear-gradient(135deg,#c9d0df,#a8b0c6);font-family:var(--font);color:#2b2f38}
+.auth-frame{position:relative;width:min(880px,100%);min-height:min(540px,calc(100vh - 32px));border-radius:22px;overflow:hidden;
+  display:flex;align-items:center;padding:72px 0 24px 40px;background:#eef1f6;box-shadow:0 20px 50px rgba(40,50,80,.25)}
+.auth-hero{position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.4) 38%,rgba(255,255,255,0) 62%),var(--auth-bg) center/cover}
+.auth-logo{position:absolute;left:36px;top:24px;z-index:2;display:flex;align-items:center;gap:8px;color:#2b2f38;text-decoration:none}
+.auth-logo svg{width:28px;height:28px}
+.auth-logo b{display:block;font-size:1.1rem;font-weight:500;letter-spacing:.08em;line-height:1.1}
+.auth-logo small{display:block;font-size:.55rem;letter-spacing:.35em;color:#6b7280}
+.auth-col{position:relative;z-index:1;width:min(320px,100%)}
+.auth-card{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px rgba(40,50,80,.14)}
+.auth-card h1{margin:0;text-align:center;font-size:1.15rem;font-weight:500}
+.auth-sub{margin:2px 0 8px;text-align:center;font-size:.7rem;color:#8b919c}
+.auth-card label{display:block;margin:9px 0 4px;font-size:.7rem;color:#8b919c}
+.auth-card input,.auth-card select{width:100%;height:36px;padding:0 11px;border:1px solid #e3e5ea;border-radius:8px;
+  font:inherit;font-size:.78rem;color:#2b2f38;background:#fff}
+.auth-card input:focus,.auth-card select:focus{outline:2px solid #3b414b;outline-offset:1px}
+.auth-forgot{display:block;margin:8px 0 14px;text-align:right;font-size:.7rem;color:#2b2f38}
+.auth-btn{width:100%;height:40px;margin-top:16px;border:0;border-radius:8px;background:#3b414b;color:#fff;font:inherit;font-size:.82rem;cursor:pointer}
+.auth-forgot + .auth-btn{margin-top:0}
+.auth-btn:hover{background:#2b2f38}
+.auth-alt{margin:14px 0 0;text-align:center;font-size:.72rem;color:#6b7280}
+.auth-alt a{color:#2b2f38;text-decoration:underline}
+.auth-ok,.auth-err{margin:0 0 4px;padding:8px 11px;border-radius:8px;font-size:.72rem}
+.auth-ok{background:#e6f4ee;color:#14513f}.auth-err{background:#fdecee;color:#8a1c2b}
+@media(max-width:700px){
+  .auth-frame{padding:76px 16px 24px;justify-content:center}
+  .auth-hero{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.3)),var(--auth-bg) center/cover}
+  .auth-logo{left:20px}
+}

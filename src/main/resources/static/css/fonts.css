@@ -1,0 +1,7 @@
+/* Helvetica is a licensed font. It is built into macOS and iOS; Windows falls back to Arial.
+   To force real Helvetica everywhere, put your licensed .woff2 files in static/fonts/ with the names below. */
+@font-face{font-family:"Roomly Sans";font-weight:400;font-style:normal;
+  src:local("Helvetica Neue"),local("Helvetica"),url("/fonts/HelveticaNowDisplay-Medium.ttf") format("ttf")}
+@font-face{font-family:"Roomly Sans";font-weight:700;font-style:normal;
+  src:local("Helvetica Neue Bold"),local("Helvetica-Bold"),url("/fonts/HelveticaNoeDisplay-Medium") format("ttf")}
+:root{--font:"Roomly Sans","Helvetica Neue",Helvetica,Arial,sans-serif}

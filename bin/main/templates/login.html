@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Roomly</title>
+  <link rel="stylesheet" th:href="@{/css/fonts.css}">
+  <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body class="auth-page">
+  <div class="auth-frame">
+    <div class="auth-hero"></div>
+    <a class="auth-logo" th:href="@{/}" aria-label="Roomly home">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#2b2f38" stroke-width="1.6" stroke-linejoin="round"><path d="M4 30V14l7-4v20M11 30V6l9 4v20M20 30V12l10 4v14M2 30h30"/></svg>
+      <span><b>ROOMLY</b><small>FIND YOUR HOME</small></span>
+    </a>
+    <div class="auth-col">
+      <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Please enter your details</p>
+        <p class="auth-ok" th:if="${param.registered}">Account created. Please sign in.</p>
+        <p class="auth-ok" th:if="${param.logout}">You have been logged out.</p>
+        <p class="auth-err" th:if="${param.error}">Wrong email or password.</p>
+        <form method="post" th:action="@{/login}">
+          <label for="username">Email</label>
+          <input id="username" name="username" type="email" placeholder="you@example.com" required autofocus>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Your password" required>
+          <a class="auth-forgot" href="#">Forgot password?</a>
+          <button class="auth-btn" type="submit">Sign in</button>
+        </form>
+      </div>
+      <p class="auth-alt">Are you new? <a th:href="@{/register}">Create an Account</a></p>
+    </div>
+  </div>
+</body>
+</html>

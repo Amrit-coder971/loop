@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="nav" class="nav">
+  <a class="logo" th:href="@{/}">Roomly</a>
+  <nav><a th:href="@{/}">Home</a><a th:href="@{/#listings}">Listings</a><a href="#">List your room</a></nav>
+  <div class="nav-right">
+    <th:block sec:authorize="!isAuthenticated()">
+      <a class="linkbtn" th:href="@{/login}">Sign in</a>
+      <a class="btn dark" th:href="@{/register}">Sign up</a>
+    </th:block>
+    <th:block sec:authorize="isAuthenticated()">
+      <span class="muted" sec:authentication="name"></span>
+      <form th:action="@{/logout}" method="post"><button class="btn dark" type="submit">Log out</button></form>
+    </th:block>
+  </div>
+</header>
+<footer th:fragment="footer" class="footer">Roomly. Rooms and flats in Butwal, Pokhara and Kathmandu.</footer>
+</body>
+</html>

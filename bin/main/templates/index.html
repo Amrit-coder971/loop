@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roomly | Find a room or flat</title>
+  <link rel="stylesheet" th:href="@{/css/fonts.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+
+<section class="hero">
+  <h1>Find a room near your campus, with a fair price</h1>
+  <a class="btn ghost" href="#listings">Browse rooms</a>
+</section>
+
+<form class="search" method="get" th:action="@{/}">
+  <select name="city">
+    <option value="">Any city</option>
+    <option th:each="c : ${cities}" th:value="${c}" th:text="${c}" th:selected="${c == q.city}"></option>
+  </select>
+  <select name="landmark">
+    <option value="">Nearest to... (campus)</option>
+    <option th:each="n : ${landmarks}" th:value="${n}" th:text="${n}" th:selected="${n == q.landmark}"></option>
+  </select>
+  <input type="number" name="budget" placeholder="Max budget (NPR)" th:value="${q.budget}">
+  <select name="type">
+    <option value="">Any type</option>
+    <option th:each="t : ${types}" th:value="${t}" th:text="${t}" th:selected="${t == q.type}"></option>
+  </select>
+  <details class="amen"><summary>Amenities</summary>
+    <label th:each="a : ${amenityOptions}"><input type="checkbox" name="amenities" th:value="${a}"> <span th:text="${a}"></span></label>
+  </details>
+  <button class="btn dark" type="submit">Search</button>
+</form>
+
+<section class="strip">
+  <div><b>Verified owners</b><span>Listings checked by our team</span></div>
+  <div><b>Distance to campus</b><span>Ranked by how far you'd walk</span></div>
+  <div><b>Budget match</b><span>Your budget comes first</span></div>
+  <div><b>Direct inquiry</b><span>Message owners from the listing</span></div>
+</section>
+
+<main id="listings" class="wrap">
+  <h2>Rooms and flats</h2>
+  <p class="empty" th:if="${#lists.isEmpty(results)}">No rooms match these filters. Try a higher budget or another city.</p>
+  <div class="grid">
+    <a class="card" th:each="s : ${results}" th:href="@{/listings/{id}(id=${s.listing().id})}">
+      <div class="img" th:style="'background-image:url(' + ${s.listing().imageUrl} + ')'">
+        <span class="tag" th:if="${s.listing().verified}">Verified</span>
+        <button type="button" class="save" aria-label="Save listing" th:data-id="${s.listing().id}">&#9825;</button>
+      </div>
+      <div class="row"><h3 th:text="${s.listing().title}"></h3><b>NPR <span th:text="${#numbers.formatInteger(s.listing().price,0,'COMMA')}"></span></b></div>
+      <p class="muted" th:text="${s.listing().area + ', ' + s.listing().city + ' · ' + s.listing().roomType}"></p>
+      <div class="row"><span class="stars" th:text="'★ ' + ${s.listing().rating}"></span>
+        <span class="muted" th:if="${q.landmark != ''}" th:text="${#numbers.formatDecimal(s.km(),1,1)} + ' km · match ' + ${s.score()}"></span></div>
+    </a>
+  </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
